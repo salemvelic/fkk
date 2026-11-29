@@ -979,10 +979,12 @@
   },
   {
    "id": "m054",
-   "order": 54,
    "title": "Paprika",
    "year": "2006",
    "season": "Sezona VI. (05.10.2025 - 24.2.2026)",
+   "proposer": "Jurica",
+   "date": "",
+   "theme": "Anime",
    "url": "https://www.imdb.com/title/tt0851578/",
    "ratings": {
     "Adriano": 7.5,
@@ -995,7 +997,7 @@
     "Katarina": 6,
     "Anton": 4.5
    },
-   "theme": "Anime"
+   "order": 54
   },
   {
    "id": "m055",
