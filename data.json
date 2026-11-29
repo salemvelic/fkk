@@ -909,10 +909,12 @@
   },
   {
    "id": "m050",
-   "order": 50,
    "title": "Terribly Happy",
    "year": "2008",
    "season": "Sezona VI. (05.10.2025 - 24.2.2026)",
+   "proposer": "Dario",
+   "date": "",
+   "theme": "Druga prilika (filmovi koji su već jednom predloženi, ali nisu izabrani)",
    "url": "https://www.imdb.com/title/tt1087890/",
    "ratings": {
     "Adriano": 1.5,
@@ -924,7 +926,7 @@
     "Armin": 2,
     "Katarina": 3
    },
-   "theme": "Druga prilika (filmovi koji su već jednom predloženi, ali nisu izabrani)"
+   "order": 50
   },
   {
    "id": "m051",
