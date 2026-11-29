@@ -945,10 +945,12 @@
   },
   {
    "id": "m052",
-   "order": 52,
    "title": "Brazil",
    "year": "1985",
    "season": "Sezona VI. (05.10.2025 - 24.2.2026)",
+   "proposer": "Adriano",
+   "date": "",
+   "theme": "Distopijski",
    "url": "https://www.imdb.com/title/tt0088846/",
    "ratings": {
     "Adriano": 7.5,
@@ -959,7 +961,7 @@
     "Katarina": 7.5,
     "Anton": 4
    },
-   "theme": "Distopijski"
+   "order": 52
   },
   {
    "id": "m053",
