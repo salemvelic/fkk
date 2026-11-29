@@ -1,0 +1,1023 @@
+{
+ "members": [
+  {
+   "name": "Adriano",
+   "active": true
+  },
+  {
+   "name": "Antonia",
+   "active": true
+  },
+  {
+   "name": "Dario",
+   "active": true
+  },
+  {
+   "name": "Ina",
+   "active": true
+  },
+  {
+   "name": "Jurica",
+   "active": true
+  },
+  {
+   "name": "Lucija",
+   "active": true
+  },
+  {
+   "name": "Salem",
+   "active": true
+  },
+  {
+   "name": "Armin",
+   "active": true
+  },
+  {
+   "name": "Katarina",
+   "active": true
+  },
+  {
+   "name": "Anton",
+   "active": true
+  },
+  {
+   "name": "Nives",
+   "active": false
+  },
+  {
+   "name": "Mateo",
+   "active": false
+  }
+ ],
+ "seasons": [
+  "Sezona I. i II.",
+  "Sezona III. (13.10.2023 - 7.10.2024)",
+  "Sezona IV. (11.10.2024 - 28.03.2025)",
+  "Sezona V. (10.04.2025 - 15.09.2025)",
+  "Sezona VI. (05.10.2025)"
+ ],
+ "current": "Sezona VI. (05.10.2025)",
+ "movies": [
+  {
+   "id": "m001",
+   "order": 1,
+   "title": "In Bruges",
+   "year": "2008",
+   "season": "Sezona I. i II.",
+   "url": "https://www.imdb.com/title/tt0780536/",
+   "ratings": {
+    "Adriano": 7,
+    "Antonia": 7.5,
+    "Dario": 9,
+    "Jurica": 6.5,
+    "Lucija": 7.5,
+    "Mateo": 4,
+    "Nives": 3,
+    "Salem": 7,
+    "Ina": 4
+   }
+  },
+  {
+   "id": "m002",
+   "order": 2,
+   "title": "The Machinist",
+   "year": "2004",
+   "season": "Sezona I. i II.",
+   "url": "https://www.imdb.com/title/tt0361862/",
+   "ratings": {
+    "Adriano": 6.5,
+    "Antonia": 7,
+    "Jurica": 6.5,
+    "Lucija": 9,
+    "Mateo": 8,
+    "Nives": 7.5,
+    "Salem": 7,
+    "Ina": 7.5
+   }
+  },
+  {
+   "id": "m003",
+   "order": 3,
+   "title": "Miracle in Cell No. 7",
+   "year": "2019",
+   "season": "Sezona I. i II.",
+   "url": "https://www.imdb.com/title/tt10431500/",
+   "ratings": {
+    "Adriano": 5,
+    "Antonia": 6,
+    "Dario": 5,
+    "Jurica": 6,
+    "Lucija": 4,
+    "Nives": 5,
+    "Salem": 3,
+    "Ina": 5
+   }
+  },
+  {
+   "id": "m004",
+   "order": 4,
+   "title": "Total Recall",
+   "year": "1990",
+   "season": "Sezona I. i II.",
+   "url": "https://www.imdb.com/title/tt0100802/",
+   "ratings": {
+    "Adriano": 7,
+    "Antonia": 6.5,
+    "Dario": 6,
+    "Jurica": 7,
+    "Lucija": 5,
+    "Mateo": 8,
+    "Nives": 8,
+    "Salem": 8,
+    "Ina": 6
+   }
+  },
+  {
+   "id": "m005",
+   "order": 5,
+   "title": "The Invisible Guest",
+   "year": "2016",
+   "season": "Sezona I. i II.",
+   "url": "https://www.imdb.com/title/tt4857264/",
+   "ratings": {
+    "Adriano": 5.5,
+    "Antonia": 7,
+    "Jurica": 8,
+    "Lucija": 7,
+    "Mateo": 6,
+    "Nives": 6.5,
+    "Salem": 7,
+    "Ina": 5
+   }
+  },
+  {
+   "id": "m006",
+   "order": 6,
+   "title": "Duel",
+   "year": "1971",
+   "season": "Sezona I. i II.",
+   "url": "https://www.imdb.com/title/tt0067023/",
+   "ratings": {
+    "Adriano": 6,
+    "Antonia": 6.5,
+    "Dario": 6,
+    "Jurica": 5,
+    "Lucija": 7,
+    "Mateo": 7,
+    "Nives": 6.5,
+    "Salem": 7,
+    "Ina": 7,
+    "Armin": 5
+   }
+  },
+  {
+   "id": "m007",
+   "order": 7,
+   "title": "The Apartment",
+   "year": "1960",
+   "season": "Sezona I. i II.",
+   "url": "https://www.imdb.com/title/tt0053604/",
+   "ratings": {
+    "Adriano": 7.5,
+    "Antonia": 8,
+    "Jurica": 7.5,
+    "Lucija": 7,
+    "Mateo": 7,
+    "Nives": 7.5,
+    "Salem": 7.5,
+    "Armin": 8
+   }
+  },
+  {
+   "id": "m008",
+   "order": 8,
+   "title": "Interstate 60: Episodes of the Road",
+   "year": "2002",
+   "season": "Sezona I. i II.",
+   "url": "https://www.imdb.com/title/tt0165832/",
+   "ratings": {
+    "Adriano": 6.5,
+    "Antonia": 7.5,
+    "Dario": 7,
+    "Jurica": 6,
+    "Lucija": 6,
+    "Mateo": 8,
+    "Nives": 7.5,
+    "Salem": 6,
+    "Ina": 6.5,
+    "Armin": 8.5
+   }
+  },
+  {
+   "id": "m009",
+   "order": 9,
+   "title": "Jojo Rabbit",
+   "year": "2019",
+   "season": "Sezona I. i II.",
+   "url": "https://www.imdb.com/title/tt2584384/",
+   "ratings": {
+    "Adriano": 6,
+    "Antonia": 7,
+    "Dario": 7.5,
+    "Jurica": 5.5,
+    "Lucija": 10,
+    "Mateo": 8.5,
+    "Nives": 9,
+    "Salem": 5,
+    "Ina": 9,
+    "Armin": 2
+   }
+  },
+  {
+   "id": "m010",
+   "order": 10,
+   "title": "Dangal",
+   "year": "2016",
+   "season": "Sezona I. i II.",
+   "url": "https://www.imdb.com/title/tt5074352/",
+   "ratings": {
+    "Adriano": 5.5,
+    "Antonia": 6.5,
+    "Dario": 8,
+    "Jurica": 7,
+    "Lucija": 7.5,
+    "Mateo": 9,
+    "Nives": 8,
+    "Salem": 7
+   }
+  },
+  {
+   "id": "m011",
+   "order": 11,
+   "title": "Perfect Strangers",
+   "year": "2016",
+   "season": "Sezona I. i II.",
+   "url": "https://www.imdb.com/title/tt4901306/",
+   "ratings": {
+    "Adriano": 6.5,
+    "Antonia": 7,
+    "Jurica": 8,
+    "Mateo": 6,
+    "Nives": 6.5,
+    "Salem": 8,
+    "Armin": 7
+   }
+  },
+  {
+   "id": "m012",
+   "order": 12,
+   "title": "Badlands",
+   "year": "1973",
+   "season": "Sezona I. i II.",
+   "url": "https://www.imdb.com/title/tt0069762/",
+   "ratings": {
+    "Adriano": 5,
+    "Antonia": 5,
+    "Dario": 5,
+    "Jurica": 3
+   }
+  },
+  {
+   "id": "m013",
+   "order": 13,
+   "title": "Pusher",
+   "year": "1996",
+   "season": "Sezona I. i II.",
+   "url": "https://www.imdb.com/title/tt0117407/",
+   "ratings": {
+    "Adriano": 7,
+    "Antonia": 7.5,
+    "Dario": 7.5,
+    "Lucija": 8,
+    "Ina": 8
+   }
+  },
+  {
+   "id": "m014",
+   "order": 14,
+   "title": "Patch Adams",
+   "year": "1998",
+   "season": "Sezona I. i II.",
+   "url": "https://www.imdb.com/title/tt0129290/",
+   "ratings": {
+    "Adriano": 5.5,
+    "Antonia": 6,
+    "Dario": 8,
+    "Jurica": 6,
+    "Lucija": 9.5,
+    "Salem": 7
+   }
+  },
+  {
+   "id": "m015",
+   "order": 15,
+   "title": "The Tiger and the Snow",
+   "year": "2005",
+   "season": "Sezona I. i II.",
+   "url": "https://www.imdb.com/title/tt0419198/",
+   "ratings": {
+    "Adriano": 4,
+    "Antonia": 4.5,
+    "Dario": 7,
+    "Jurica": 6.5,
+    "Lucija": 10,
+    "Salem": 5.5
+   }
+  },
+  {
+   "id": "m016",
+   "order": 16,
+   "title": "Sausage Party",
+   "year": "2016",
+   "season": "Sezona III. (13.10.2023 - 7.10.2024)",
+   "url": "https://www.imdb.com/title/tt1700841/",
+   "ratings": {
+    "Dario": 5,
+    "Jurica": 6.5,
+    "Lucija": 5.5,
+    "Ina": 5.5,
+    "Armin": 4,
+    "Nives": 5.5
+   }
+  },
+  {
+   "id": "m017",
+   "order": 17,
+   "title": "Amores Perros",
+   "year": "2000",
+   "season": "Sezona III. (13.10.2023 - 7.10.2024)",
+   "url": "https://www.imdb.com/title/tt0245712/",
+   "ratings": {
+    "Adriano": 7,
+    "Antonia": 7,
+    "Dario": 6,
+    "Lucija": 6,
+    "Salem": 6,
+    "Ina": 7,
+    "Armin": 3
+   }
+  },
+  {
+   "id": "m018",
+   "order": 18,
+   "title": "Žena sa slomljenim nosom",
+   "year": "2010",
+   "season": "Sezona III. (13.10.2023 - 7.10.2024)",
+   "url": "https://www.imdb.com/title/tt1324061/",
+   "ratings": {
+    "Adriano": 6,
+    "Antonia": 7,
+    "Dario": 7.5,
+    "Jurica": 6.5,
+    "Lucija": 7,
+    "Salem": 6,
+    "Ina": 7,
+    "Armin": 7
+   }
+  },
+  {
+   "id": "m019",
+   "order": 19,
+   "title": "Ninotchka",
+   "year": "1939",
+   "season": "Sezona III. (13.10.2023 - 7.10.2024)",
+   "url": "https://www.imdb.com/title/tt0031725/",
+   "ratings": {
+    "Adriano": 6.5,
+    "Antonia": 8,
+    "Dario": 8.5,
+    "Lucija": 7.5,
+    "Salem": 8,
+    "Armin": 6.5
+   }
+  },
+  {
+   "id": "m020",
+   "order": 20,
+   "title": "Moonage Daydream",
+   "year": "2022",
+   "season": "Sezona III. (13.10.2023 - 7.10.2024)",
+   "url": "https://www.imdb.com/title/tt9883832/",
+   "ratings": {
+    "Adriano": 7.5,
+    "Antonia": 7,
+    "Dario": 8,
+    "Lucija": 9.5,
+    "Salem": 7,
+    "Armin": 5
+   }
+  },
+  {
+   "id": "m021",
+   "order": 21,
+   "title": "The Seventh Seal",
+   "year": "1957",
+   "season": "Sezona III. (13.10.2023 - 7.10.2024)",
+   "url": "https://www.imdb.com/title/tt0050976/",
+   "ratings": {
+    "Adriano": 7,
+    "Antonia": 6.5,
+    "Dario": 4,
+    "Ina": 5.5,
+    "Armin": 6
+   }
+  },
+  {
+   "id": "m022",
+   "order": 22,
+   "title": "Ne gledaj mi u pijat",
+   "year": "2016",
+   "season": "Sezona III. (13.10.2023 - 7.10.2024)",
+   "url": "https://www.imdb.com/title/tt5791884/",
+   "ratings": {
+    "Antonia": 7,
+    "Dario": 6,
+    "Jurica": 5.5,
+    "Lucija": 7,
+    "Ina": 7,
+    "Armin": 7
+   }
+  },
+  {
+   "id": "m023",
+   "order": 23,
+   "title": "My Sassy Girl",
+   "year": "2001",
+   "season": "Sezona III. (13.10.2023 - 7.10.2024)",
+   "url": "https://www.imdb.com/title/tt0293715/",
+   "ratings": {
+    "Adriano": 5.5,
+    "Antonia": 6,
+    "Jurica": 6.5,
+    "Lucija": 5,
+    "Armin": 9
+   }
+  },
+  {
+   "id": "m024",
+   "order": 24,
+   "title": "One Eight Seven",
+   "year": "1997",
+   "season": "Sezona III. (13.10.2023 - 7.10.2024)",
+   "url": "https://www.imdb.com/title/tt0118531/",
+   "ratings": {
+    "Adriano": 8,
+    "Antonia": 6.5,
+    "Dario": 7.5,
+    "Jurica": 7,
+    "Lucija": 7.5,
+    "Armin": 6.5
+   }
+  },
+  {
+   "id": "m025",
+   "order": 25,
+   "title": "3 Idiots",
+   "year": "2009",
+   "season": "Sezona III. (13.10.2023 - 7.10.2024)",
+   "url": "https://www.imdb.com/title/tt1187043/",
+   "ratings": {
+    "Adriano": 5,
+    "Dario": 5,
+    "Jurica": 8,
+    "Lucija": 6.5,
+    "Ina": 4,
+    "Armin": 2
+   }
+  },
+  {
+   "id": "m026",
+   "order": 26,
+   "title": "Idi i smotri",
+   "year": "1985",
+   "season": "Sezona III. (13.10.2023 - 7.10.2024)",
+   "url": "https://www.imdb.com/title/tt0091251/",
+   "ratings": {
+    "Jurica": 5,
+    "Lucija": 8,
+    "Salem": 8,
+    "Ina": 7.5
+   }
+  },
+  {
+   "id": "m027",
+   "order": 27,
+   "title": "What We Do in the Shadows",
+   "year": "2014",
+   "season": "Sezona III. (13.10.2023 - 7.10.2024)",
+   "url": "https://www.imdb.com/title/tt3416742/",
+   "ratings": {
+    "Antonia": 5,
+    "Dario": 5.5,
+    "Lucija": 6,
+    "Salem": 5,
+    "Armin": 1
+   }
+  },
+  {
+   "id": "m028",
+   "order": 28,
+   "title": "Živi i zdravi",
+   "year": "2023",
+   "season": "Sezona III. (13.10.2023 - 7.10.2024)",
+   "url": "https://www.imdb.com/title/tt29723241/",
+   "ratings": {
+    "Adriano": 6.5,
+    "Antonia": 7,
+    "Dario": 6.5,
+    "Lucija": 7.5,
+    "Salem": 8
+   }
+  },
+  {
+   "id": "m029",
+   "order": 29,
+   "title": "Taste of Cherry",
+   "year": "1997",
+   "season": "Sezona III. (13.10.2023 - 7.10.2024)",
+   "url": "https://www.imdb.com/title/tt0120265/",
+   "ratings": {
+    "Adriano": 6,
+    "Antonia": 7,
+    "Salem": 6,
+    "Armin": 4
+   }
+  },
+  {
+   "id": "m030",
+   "order": 30,
+   "title": "Videodrome",
+   "year": "1983",
+   "season": "Sezona III. (13.10.2023 - 7.10.2024)",
+   "url": "https://www.imdb.com/title/tt0086541/",
+   "ratings": {
+    "Adriano": 6,
+    "Antonia": 5.5,
+    "Dario": 5,
+    "Lucija": 6.5,
+    "Armin": 8
+   }
+  },
+  {
+   "id": "m031",
+   "order": 31,
+   "title": "The Sixth Sense",
+   "year": "1999",
+   "season": "Sezona IV. (11.10.2024 - 28.03.2025)",
+   "url": "https://www.imdb.com/title/tt0167404/",
+   "ratings": {
+    "Adriano": 5.5,
+    "Dario": 5,
+    "Lucija": 8,
+    "Salem": 6,
+    "Armin": 7,
+    "Katarina": 7,
+    "Anton": 8
+   }
+  },
+  {
+   "id": "m032",
+   "order": 32,
+   "title": "Heavy Metal",
+   "year": "1981",
+   "season": "Sezona IV. (11.10.2024 - 28.03.2025)",
+   "url": "https://www.imdb.com/title/tt0082509/",
+   "ratings": {
+    "Adriano": 6,
+    "Antonia": 6,
+    "Lucija": 8,
+    "Salem": 7,
+    "Armin": 6.5,
+    "Katarina": 5.5
+   }
+  },
+  {
+   "id": "m033",
+   "order": 33,
+   "title": "Hud",
+   "year": "1963",
+   "season": "Sezona IV. (11.10.2024 - 28.03.2025)",
+   "url": "https://www.imdb.com/title/tt0057163/",
+   "ratings": {
+    "Adriano": 7,
+    "Antonia": 7.5,
+    "Dario": 5,
+    "Lucija": 4,
+    "Salem": 4,
+    "Ina": 6,
+    "Armin": 5,
+    "Katarina": 5
+   }
+  },
+  {
+   "id": "m034",
+   "order": 34,
+   "title": "Philadelphia",
+   "year": "1993",
+   "season": "Sezona IV. (11.10.2024 - 28.03.2025)",
+   "url": "https://www.imdb.com/title/tt0107818/",
+   "ratings": {
+    "Adriano": 5.5,
+    "Antonia": 6.5,
+    "Dario": 7.5,
+    "Jurica": 6,
+    "Lucija": 8,
+    "Ina": 8,
+    "Armin": 7.5,
+    "Katarina": 6
+   }
+  },
+  {
+   "id": "m035",
+   "order": 35,
+   "title": "Bad Santa",
+   "year": "2003",
+   "season": "Sezona IV. (11.10.2024 - 28.03.2025)",
+   "url": "https://www.imdb.com/title/tt0307987/",
+   "ratings": {
+    "Adriano": 3,
+    "Antonia": 6,
+    "Dario": 5,
+    "Jurica": 5.5,
+    "Lucija": 5.5,
+    "Salem": 5,
+    "Armin": 3,
+    "Katarina": 4,
+    "Anton": 4.5
+   }
+  },
+  {
+   "id": "m036",
+   "order": 36,
+   "title": "Journal 64",
+   "year": "2018",
+   "season": "Sezona IV. (11.10.2024 - 28.03.2025)",
+   "url": "https://www.imdb.com/title/tt6916362/",
+   "ratings": {
+    "Adriano": 4,
+    "Antonia": 5.5,
+    "Dario": 7,
+    "Jurica": 7.5,
+    "Lucija": 8,
+    "Salem": 3,
+    "Ina": 7,
+    "Armin": 9,
+    "Katarina": 8
+   }
+  },
+  {
+   "id": "m037",
+   "order": 37,
+   "title": "Blades of Glory",
+   "year": "2007",
+   "season": "Sezona IV. (11.10.2024 - 28.03.2025)",
+   "url": "https://www.imdb.com/title/tt0445934/",
+   "ratings": {
+    "Adriano": 2,
+    "Antonia": 4.5,
+    "Jurica": 5,
+    "Lucija": 1,
+    "Ina": 3,
+    "Armin": 5,
+    "Katarina": 5,
+    "Anton": 5.5
+   }
+  },
+  {
+   "id": "m038",
+   "order": 38,
+   "title": "Endless Poetry",
+   "year": "2016",
+   "season": "Sezona IV. (11.10.2024 - 28.03.2025)",
+   "url": "https://www.imdb.com/title/tt4451458/",
+   "ratings": {
+    "Dario": 4.5,
+    "Lucija": 7,
+    "Armin": 5.5,
+    "Katarina": 6
+   }
+  },
+  {
+   "id": "m039",
+   "order": 39,
+   "title": "Candy",
+   "year": "2006",
+   "season": "Sezona IV. (11.10.2024 - 28.03.2025)",
+   "url": "https://www.imdb.com/title/tt0424880/",
+   "ratings": {
+    "Adriano": 5,
+    "Antonia": 5,
+    "Dario": 4,
+    "Lucija": 6.5,
+    "Armin": 5,
+    "Katarina": 6.5
+   }
+  },
+  {
+   "id": "m040",
+   "order": 40,
+   "title": "The Firm",
+   "year": "1993",
+   "season": "Sezona IV. (11.10.2024 - 28.03.2025)",
+   "url": "https://www.imdb.com/title/tt0106918/",
+   "ratings": {
+    "Adriano": 6.5,
+    "Antonia": 7,
+    "Dario": 6,
+    "Jurica": 7,
+    "Lucija": 7,
+    "Salem": 8,
+    "Ina": 7.5,
+    "Armin": 6,
+    "Katarina": 7,
+    "Anton": 8
+   }
+  },
+  {
+   "id": "m041",
+   "order": 41,
+   "title": "Shoplifters",
+   "year": "2018",
+   "season": "Sezona V. (10.04.2025 - 15.09.2025)",
+   "url": "https://www.imdb.com/title/tt8075192/",
+   "ratings": {
+    "Adriano": 8,
+    "Dario": 3.5,
+    "Jurica": 6.5,
+    "Salem": 9,
+    "Anton": 6.5
+   }
+  },
+  {
+   "id": "m042",
+   "order": 42,
+   "title": "Top Secret!",
+   "year": "1984",
+   "season": "Sezona V. (10.04.2025 - 15.09.2025)",
+   "url": "https://www.imdb.com/title/tt0088286/",
+   "ratings": {
+    "Adriano": 2.5,
+    "Antonia": 5,
+    "Dario": 2,
+    "Jurica": 5,
+    "Lucija": 1,
+    "Ina": 2.5,
+    "Armin": 2,
+    "Katarina": 4,
+    "Anton": 1.5
+   }
+  },
+  {
+   "id": "m043",
+   "order": 43,
+   "title": "Nebeska udica",
+   "year": "2000",
+   "season": "Sezona V. (10.04.2025 - 15.09.2025)",
+   "url": "https://www.imdb.com/title/tt0209180/",
+   "ratings": {
+    "Adriano": 6,
+    "Antonia": 8,
+    "Dario": 7,
+    "Jurica": 6.5,
+    "Lucija": 6.5,
+    "Ina": 7.5,
+    "Armin": 5,
+    "Katarina": 6,
+    "Anton": 7.5
+   }
+  },
+  {
+   "id": "m044",
+   "order": 44,
+   "title": "Three Billboards Outside Ebbing, Missouri",
+   "year": "2017",
+   "season": "Sezona V. (10.04.2025 - 15.09.2025)",
+   "url": "https://www.imdb.com/title/tt5027774/",
+   "ratings": {
+    "Adriano": 7,
+    "Antonia": 8,
+    "Dario": 8.5,
+    "Jurica": 7.5,
+    "Lucija": 9,
+    "Salem": 5,
+    "Armin": 8.5,
+    "Anton": 7.5
+   }
+  },
+  {
+   "id": "m045",
+   "order": 45,
+   "title": "Boyz n the Hood",
+   "year": "1991",
+   "season": "Sezona V. (10.04.2025 - 15.09.2025)",
+   "url": "https://www.imdb.com/title/tt0101507/",
+   "ratings": {
+    "Adriano": 6.5,
+    "Antonia": 6,
+    "Lucija": 6,
+    "Salem": 6,
+    "Ina": 6.5,
+    "Armin": 5,
+    "Katarina": 6
+   }
+  },
+  {
+   "id": "m046",
+   "order": 46,
+   "title": "Lovely Bones",
+   "year": "2009",
+   "season": "Sezona V. (10.04.2025 - 15.09.2025)",
+   "url": "https://www.imdb.com/title/tt0380510/",
+   "ratings": {
+    "Adriano": 2.5,
+    "Antonia": 2,
+    "Dario": 3,
+    "Lucija": 2,
+    "Salem": 6,
+    "Armin": 3,
+    "Katarina": 3.5
+   },
+   "theme": "Filmovi koji počinju na prvo slovo vašeg imena"
+  },
+  {
+   "id": "m047",
+   "order": 47,
+   "title": "Seven Brides for Seven Brothers",
+   "year": "1954",
+   "season": "Sezona V. (10.04.2025 - 15.09.2025)",
+   "url": "https://www.imdb.com/title/tt0047472/",
+   "ratings": {
+    "Adriano": 3,
+    "Antonia": 6,
+    "Dario": 3.5,
+    "Jurica": 5.5,
+    "Lucija": 6
+   },
+   "theme": "Mjuzikli"
+  },
+  {
+   "id": "m048",
+   "order": 48,
+   "title": "The Secret Life of Walter Mitty",
+   "year": "2013",
+   "season": "Sezona V. (10.04.2025 - 15.09.2025)",
+   "url": "https://www.imdb.com/title/tt0359950/",
+   "ratings": {
+    "Dario": 6,
+    "Jurica": 6.5,
+    "Lucija": 8.5,
+    "Salem": 6,
+    "Armin": 9,
+    "Katarina": 8,
+    "Anton": 7
+   },
+   "theme": "Feel good film"
+  },
+  {
+   "id": "m049",
+   "order": 49,
+   "title": "Ironiya sudby, ili S legkim parom!",
+   "year": "1976",
+   "season": "Sezona V. (10.04.2025 - 15.09.2025)",
+   "url": "https://www.imdb.com/title/tt0073179/",
+   "ratings": {
+    "Adriano": 6,
+    "Antonia": 6.5,
+    "Dario": 5,
+    "Lucija": 6,
+    "Salem": 8,
+    "Armin": 5.5,
+    "Katarina": 6.5
+   },
+   "theme": "Ruski, a da nije ratni"
+  },
+  {
+   "id": "m050",
+   "order": 50,
+   "title": "Terribly Happy",
+   "year": "2008",
+   "season": "Sezona VI. (05.10.2025)",
+   "url": "https://www.imdb.com/title/tt1087890/",
+   "ratings": {
+    "Adriano": 1.5,
+    "Antonia": 3,
+    "Dario": 5,
+    "Jurica": 4.5,
+    "Lucija": 4,
+    "Salem": 6,
+    "Armin": 2,
+    "Katarina": 3
+   },
+   "theme": "Druga prilika (filmovi koji su već jednom predloženi, ali nisu izabrani)"
+  },
+  {
+   "id": "m051",
+   "order": 51,
+   "title": "Tinker Tailor Soldier Spy",
+   "year": "2011",
+   "season": "Sezona VI. (05.10.2025)",
+   "url": "https://www.imdb.com/title/tt1340800/",
+   "ratings": {
+    "Adriano": 5.5,
+    "Jurica": 6,
+    "Lucija": 4,
+    "Salem": 10,
+    "Armin": 5,
+    "Katarina": 5
+   },
+   "theme": "Hladni rat i špijuni"
+  },
+  {
+   "id": "m052",
+   "order": 52,
+   "title": "Brazil",
+   "year": "1985",
+   "season": "Sezona VI. (05.10.2025)",
+   "url": "https://www.imdb.com/title/tt0088846/",
+   "ratings": {
+    "Adriano": 7.5,
+    "Antonia": 6.5,
+    "Lucija": 7,
+    "Salem": 7,
+    "Armin": 10,
+    "Katarina": 7.5,
+    "Anton": 4
+   },
+   "theme": "Distopijski"
+  },
+  {
+   "id": "m053",
+   "order": 53,
+   "title": "The Unbearable Lightness of Being",
+   "year": "1988",
+   "season": "Sezona VI. (05.10.2025)",
+   "url": "https://www.imdb.com/title/tt0096332/",
+   "ratings": {
+    "Dario": 6,
+    "Lucija": 6,
+    "Salem": 6,
+    "Armin": 3.5,
+    "Katarina": 5
+   },
+   "theme": "Film iz godine u kojem ste rođeni"
+  },
+  {
+   "id": "m054",
+   "order": 54,
+   "title": "Paprika",
+   "year": "2006",
+   "season": "Sezona VI. (05.10.2025)",
+   "url": "https://www.imdb.com/title/tt0851578/",
+   "ratings": {
+    "Adriano": 7.5,
+    "Antonia": 7,
+    "Dario": 3,
+    "Jurica": 3,
+    "Lucija": 8.5,
+    "Salem": 4,
+    "Armin": 7,
+    "Katarina": 6,
+    "Anton": 4.5
+   },
+   "theme": "Anime"
+  },
+  {
+   "id": "m055",
+   "order": 55,
+   "title": "The Red Balloon",
+   "year": "1956",
+   "season": "Sezona VI. (05.10.2025)",
+   "url": "https://www.imdb.com/title/tt0048980/",
+   "ratings": {
+    "Adriano": 5,
+    "Antonia": 6.5,
+    "Dario": 3,
+    "Jurica": 7,
+    "Lucija": 8,
+    "Armin": 8,
+    "Katarina": 7.5
+   },
+   "theme": "U naslovu mora imati riječ Red"
+  },
+  {
+   "id": "m056",
+   "order": 56,
+   "title": "One Hour Photo",
+   "year": "2002",
+   "season": "Sezona VI. (05.10.2025)",
+   "url": "https://www.imdb.com/title/tt0265459/",
+   "ratings": {
+    "Adriano": 4.5,
+    "Antonia": 5,
+    "Dario": 6,
+    "Jurica": 6,
+    "Lucija": 7,
+    "Salem": 6,
+    "Armin": 8,
+    "Katarina": 7,
+    "Anton": 6.5
+   },
+   "theme": "U naslovu mora imati broj"
+  }
+ ]
+}

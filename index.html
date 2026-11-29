@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FKK filmski klub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm club logbook, quick to use on a phone after a screening
+   IDEA: a stack of cinema ticket stubs, the score torn off on the left
+   PICTURE: the film list itself, each film a ticket with its average on the stub
+   COLOUR and TYPE: velvet red, gold accent on white; Oswald marquee titles + Inter
+   LAYOUT: red marquee band with key figures, tabs, then the working list */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#140d0f);--ink:light-dark(#1d1214,#f3ecea);--mute:light-dark(#6d5f61,#b3a3a5);--card:light-dark(#fff,#1f1517);--line:light-dark(#e6dfdd,#3a2a2d);--red:light-dark(#9b1c2e,#b8283d);--red2:light-dark(#7a1424,#8e1b2c);--gold:#ecbd3a;--field:light-dark(#f4f0ee,#2a1d20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--red);color:#fff;position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:14px;background:radial-gradient(circle at 7px 7px,var(--gold) 3px,transparent 3.5px) 0 0/22px 14px;opacity:.9}
+header h1{font-size:clamp(40px,7vw,64px);letter-spacing:.02em}
+header p{margin:4px 0 0;opacity:.85}
+.figs{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:22px}
+.figs b{display:block;font:600 30px/1 Oswald,sans-serif;color:var(--gold)}
+.figs span{font-size:14px;opacity:.85}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:26px max(5vw,16px) 0;max-width:calc(1100px + 10vw);margin:0 auto}
+nav a{padding:10px 16px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+input,select,button{font:inherit;font-size:16px;color:inherit}
+input,select{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar input[type=search]{flex:1 1 220px}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:10px 16px;font-weight:600;background:var(--field)}
+.pri{background:var(--red);color:#fff}
+.ghost{background:none;border:1px solid var(--line)}
+.danger{background:none;color:var(--red);border:1px solid var(--red)}
+.season{margin:30px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.season h2{font-size:26px}.season span{color:var(--mute);font-size:14px}
+.tix{display:grid;gap:12px}
+.tk{display:grid;grid-template-columns:92px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stub{background:var(--red2);color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:2px dashed var(--bg);padding:10px 4px}
+.stub b{font:600 30px/1 Oswald,sans-serif}.stub small{color:#f3d9dc;font-size:13px}
+.stub.none b{color:#f3d9dc;font-size:22px}
+.body{padding:14px 16px;display:grid;gap:8px}
+.top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.top h3{font-size:21px}.top h3 small{font:400 15px Inter,sans-serif;color:var(--mute)}
+.meta{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.meta a{color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;background:var(--field);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip b{font-weight:600}.chip.hi{background:light-dark(#fbeec4,#4a3a10)}.chip.lo{background:light-dark(#f6dcdf,#4a1a22)}
+.empty{padding:40px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{height:8px;border-radius:4px;background:var(--field);min-width:60px}.meter i{display:block;height:100%;border-radius:4px;background:var(--red)}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:20px}
+.hl div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.hl span{font-size:14px;color:var(--mute)}.hl b{display:block;font:600 22px/1.2 Oswald,sans-serif;margin-top:4px}
+.mem{display:grid;gap:8px;max-width:560px}
+.mem label{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:52px}
+.mem input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--red)}
+.note{color:var(--mute);font-size:14px}
+#dlg{position:fixed;inset:0;background:rgb(0 0 0/.55);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto;z-index:9}
+#dlg.open{display:flex}
+.panel{background:var(--bg);border-radius:18px;padding:22px;width:min(640px,100%);display:grid;gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.fld{display:grid;gap:4px;font-size:14px;font-weight:600}
+.rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}
+.rate{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 12px}
+.rate select{min-width:84px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){.tk{grid-template-columns:72px minmax(0,1fr)}.stub b{font-size:24px}table{font-size:14px}th,td{padding:9px 8px}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>FKK</h1>
+  <p>Filmski klub: svi filmovi, ocjene i statistika na jednom mjestu.</p>
+  <div class="figs" id="figs"></div>
+</div></header>
+<nav id="nav"><a href="#filmovi">Filmovi</a><a href="#statistika">Statistika</a><a href="#clanovi">Članovi</a><a href="#postavke">Postavke</a></nav>
+<main class="band" style="padding-top:20px"><div class="wrap">
+  <p class="empty" id="ro" hidden style="margin-bottom:16px;padding:14px">Samo pregled. Za dodavanje filmova i ocjena upiši GitHub token u <a href="#postavke" style="color:var(--red)">Postavke</a>.</p>
+  <section id="v-filmovi">
+    <div class="bar">
+      <button class="pri" id="addBtn">+ Novi film</button>
+      <input type="search" id="q" placeholder="Traži film ili temu" aria-label="Traži">
+      <select id="fSeason" aria-label="Sezona"></select>
+      <select id="sort" aria-label="Poredak"><option value="new">Najnoviji prvo</option><option value="best">Najbolje ocijenjeni</option><option value="worst">Najlošije ocijenjeni</option></select>
+    </div>
+    <div id="list"><p class="empty">Učitavanje…</p></div>
+  </section>
+  <section id="v-statistika" hidden>
+    <div class="bar"><select id="sSeason" aria-label="Sezona"></select></div>
+    <div class="hl" id="hl"></div>
+    <div class="scroll"><table id="stats"></table></div>
+    <p class="note">Prosjeci se računaju iz upisanih ocjena. Tko nije bio na projekciji nema ocjenu i ne ulazi u prosjek.</p>
+  </section>
+  <section id="v-clanovi" hidden>
+    <p class="note">Aktivni članovi se nude za ocjenjivanje i kao predlagači. Bivši članovi ostaju u statistici.</p>
+    <form class="bar" id="memForm"><input id="memName" placeholder="Ime novog člana" aria-label="Ime novog člana"><button class="pri">Dodaj člana</button></form>
+    <div class="mem" id="mems"></div>
+  </section>
+  <section id="v-postavke" hidden>
+    <form class="mem" id="setForm">
+      <p class="note" style="margin:0">Podaci se spremaju u datoteku data.json u tvom GitHub repozitoriju. Svako spremanje je jedan commit, pa imaš i povijest promjena. Token ostaje samo u ovom pregledniku.</p>
+      <label class="fld">Repozitorij (vlasnik/ime)<input id="sRepo" placeholder="korisnik/fkk"></label>
+      <label class="fld">GitHub token<input id="sTok" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+      <p class="note" style="margin:0">Token napraviš na <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--red)">github.com/settings/personal-access-tokens/new</a>: odaberi samo ovaj repozitorij i dozvolu Contents: Read and write.</p>
+      <span style="display:flex;gap:10px;flex-wrap:wrap"><button class="pri">Spremi postavke</button><button type="button" class="ghost" id="sClear">Ukloni token</button></span>
+    </form>
+  </section>
+</div></main>
+
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><form class="panel" id="mf">
+  <h2 id="dlgT">Novi film</h2>
+  <div class="grid2">
+    <label class="fld">Naslov<input id="mTitle" required></label>
+    <label class="fld">Godina<input id="mYear" inputmode="numeric" pattern="[0-9]{4}" placeholder="npr. 1999"></label>
+    <label class="fld">Sezona<select id="mSeason"></select></label>
+    <label class="fld" id="newSeasonF" hidden>Naziv nove sezone<input id="mNewSeason" placeholder="npr. Sezona VII."></label>
+    <label class="fld">Predložio/la<select id="mProp"></select></label>
+    <label class="fld">Datum projekcije<input id="mDate" type="date"></label>
+    <label class="fld">Tema<input id="mTheme" placeholder="neobavezno"></label>
+    <label class="fld">IMDb link<input id="mUrl" type="url" placeholder="https://www.imdb.com/title/…"></label>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="font-size:20px">Ocjene <small class="note" id="liveAvg"></small></h3><label class="note"><input type="checkbox" id="showAll" style="min-height:0"> prikaži i bivše članove</label></div>
+  <div class="rates" id="rates"></div>
+  <div class="acts">
+    <button type="button" class="danger" id="delBtn">Obriši film</button>
+    <span style="display:flex;gap:10px;margin-left:auto"><button type="button" class="ghost" id="cancel">Odustani</button><button class="pri">Spremi</button></span>
+  </div>
+</form></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n==null||isNaN(n)?'–':(Math.round(n*100)/100).toLocaleString('hr-HR',{maximumFractionDigits:2});
+const STEPS=[];for(let v=1;v<=10;v+=.5)STEPS.push(v);
+let movies=[],meta={members:[],seasons:[]},editing=null,loaded=false,sha=null;
+const LS={get:k=>{try{return localStorage.getItem(k)||''}catch{return''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+
+const avg=m=>{const v=Object.values(m.ratings||{}).filter(x=>typeof x==='number');return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
+const seasons=()=>{const s=[...meta.seasons];for(const m of movies)if(m.season&&!s.includes(m.season))s.push(m.season);return s};
+const allNames=()=>{const s=meta.members.map(m=>m.name);for(const m of movies)for(const n of Object.keys(m.ratings||{}))if(!s.includes(n))s.push(n);return s};
+const active=()=>meta.members.filter(m=>m.active).map(m=>m.name);
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+
+function seasonOpts(sel,withAll){const cur=sel.value;sel.innerHTML=(withAll?'<option value="">Sve sezone</option>':'')+seasons().slice().reverse().map(s=>`<option>${esc(s)}</option>`).join('');if([...sel.options].some(o=>o.value===cur))sel.value=cur}
+
+function renderFigs(){
+  const rated=movies.filter(m=>avg(m)!=null),all=rated.map(avg);
+  const last=movies.slice().sort((a,b)=>(b.order||0)-(a.order||0))[0];
+  $('#figs').innerHTML=[[movies.length,'filmova'],[seasons().length,'sezona'],[fmt(all.length?all.reduce((a,b)=>a+b,0)/all.length:null),'prosjek kluba'],[last?esc(last.title):'–','zadnji film']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+}
+
+function ticket(m){
+  const a=avg(m),r=Object.entries(m.ratings||{}).filter(([,v])=>typeof v==='number');
+  const chips=r.map(([n,v])=>`<span class="chip ${v>=8?'hi':v<=3?'lo':''}">${esc(n)} <b>${fmt(v)}</b></span>`).join('');
+  const url=safeUrl(m.url);
+  return `<article class="tk"><div class="stub ${a==null?'none':''}"><b>${a==null?'—':fmt(a)}</b><small>${r.length} ocjena</small></div>
+  <div class="body"><div class="top"><h3>${esc(m.title)} ${m.year?`<small>(${esc(m.year)})</small>`:''}</h3><button class="ghost" data-edit="${esc(m.id)}">Ocijeni / uredi</button></div>
+  <div class="meta">${m.theme?`<span>Tema: ${esc(m.theme)}</span>`:''}${m.proposer?`<span>Predložio/la: ${esc(m.proposer)}</span>`:''}${m.date?`<span>${esc(new Date(m.date).toLocaleDateString('hr-HR'))}</span>`:''}${url?`<a href="${esc(url)}" target="_blank" rel="noopener">IMDb</a>`:''}</div>
+  ${chips?`<div class="chips">${chips}</div>`:'<span class="note">Još nema ocjena.</span>'}</div></article>`;
+}
+
+function renderList(){
+  if(!loaded)return;
+  const q=$('#q').value.trim().toLowerCase(),fs=$('#fSeason').value,sort=$('#sort').value;
+  let ms=movies.filter(m=>(!fs||m.season===fs)&&(!q||(m.title+' '+(m.theme||'')+' '+(m.proposer||'')).toLowerCase().includes(q)));
+  if(!movies.length){$('#list').innerHTML='<p class="empty">Još nema filmova. Dodaj prvi gumbom „Novi film”.</p>';return}
+  if(!ms.length){$('#list').innerHTML='<p class="empty">Nijedan film ne odgovara pretrazi.</p>';return}
+  if(sort!=='new'){ms.sort((a,b)=>((avg(b)??-1)-(avg(a)??-1))*(sort==='best'?1:-1));$('#list').innerHTML=`<div class="tix">${ms.map(ticket).join('')}</div>`;return}
+  const html=seasons().slice().reverse().map(s=>{const g=ms.filter(m=>m.season===s).sort((a,b)=>(b.order||0)-(a.order||0));if(!g.length)return'';
+    const av=g.map(avg).filter(x=>x!=null);
+    return `<div class="season"><h2>${esc(s)}</h2><span>${g.length} filmova · prosjek ${fmt(av.length?av.reduce((a,b)=>a+b,0)/av.length:null)}</span></div><div class="tix">${g.map(ticket).join('')}</div>`}).join('');
+  $('#list').innerHTML=html;
+}
+
+function renderStats(){
+  const fs=$('#sSeason').value,ms=movies.filter(m=>!fs||m.season===fs);
+  const rated=ms.filter(m=>avg(m)!=null).sort((a,b)=>avg(b)-avg(a));
+  const best=rated[0],worst=rated[rated.length-1];
+  const per={};for(const m of ms)for(const [n,v] of Object.entries(m.ratings||{}))if(typeof v==='number'){(per[n]??={n,c:0,s:0,max:null,min:null});const p=per[n];p.c++;p.s+=v;if(!p.max||v>p.max.v)p.max={v,t:m.title};if(!p.min||v<p.min.v)p.min={v,t:m.title}}
+  const rows=Object.values(per).sort((a,b)=>b.c-a.c||b.s/b.c-a.s/a.c);
+  const crit=rows.filter(r=>r.c>=3).sort((a,b)=>a.s/a.c-b.s/b.c)[0];
+  $('#hl').innerHTML=[best&&['Najbolje ocijenjen',`${best.title} · ${fmt(avg(best))}`],worst&&['Najlošije ocijenjen',`${worst.title} · ${fmt(avg(worst))}`],crit&&['Najstroži kritičar',`${crit.n} · ${fmt(crit.s/crit.c)}`]].filter(Boolean).map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('');
+  $('#stats').innerHTML=`<thead><tr><th>Ime</th><th class="n">Pogledano</th><th class="n hide-s">Ukupno</th><th class="n">Prosjek</th><th class="hide-s"></th><th class="hide-s">Najdraži film</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.n)}</td><td class="n">${r.c}</td><td class="n hide-s">${fmt(r.s)}</td><td class="n"><b>${fmt(r.s/r.c)}</b></td><td class="hide-s" style="width:22%"><div class="meter"><i style="width:${r.s/r.c*10}%"></i></div></td><td class="hide-s">${esc(r.max.t)} (${fmt(r.max.v)})</td></tr>`).join('')||'<tr><td colspan="6">Nema ocjena.</td></tr>'}</tbody>`;
+}
+
+function renderMembers(){
+  $('#mems').innerHTML=meta.members.map((m,i)=>{const c=movies.filter(f=>typeof f.ratings?.[m.name]==='number').length;
+    return `<label><span><b>${esc(m.name)}</b> <span class="note">· ${c} filmova</span></span><span class="note">aktivan <input type="checkbox" data-i="${i}" ${m.active?'checked':''}></span></label>`}).join('')||'<p class="empty">Nema članova.</p>';
+}
+
+function render(){seasonOpts($('#fSeason'),true);seasonOpts($('#sSeason'),true);renderFigs();renderList();renderStats();renderMembers()}
+
+function route(){const v=['filmovi','statistika','clanovi','postavke'].includes(location.hash.slice(1))?location.hash.slice(1):'filmovi';
+  for(const s of ['filmovi','statistika','clanovi','postavke'])$('#v-'+s).hidden=s!==v;
+  for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)}
+addEventListener('hashchange',route);route();
+
+function rateRows(){
+  const r=editing?.ratings||{},names=$('#showAll').checked?allNames():[...new Set([...active(),...Object.keys(r)])];
+  $('#rates').innerHTML=names.map(n=>`<label class="rate"><span>${esc(n)}</span><select data-n="${esc(n)}"><option value="">–</option>${STEPS.map(v=>`<option value="${v}" ${r[n]===v?'selected':''}>${fmt(v)}</option>`).join('')}</select></label>`).join('');
+  liveAvg();
+}
+function collectRatings(){const r={...(editing?.ratings||{})};for(const s of document.querySelectorAll('#rates select')){if(s.value)r[s.dataset.n]=+s.value;else delete r[s.dataset.n]}return r}
+function liveAvg(){const a=avg({ratings:collectRatings()});$('#liveAvg').textContent=a==null?'':`· prosjek ${fmt(a)}`}
+
+function openDlg(m){
+  editing=m?{...m,ratings:{...(m.ratings||{})}}:null;
+  $('#dlgT').textContent=m?m.title:'Novi film';
+  const ss=seasons().slice().reverse();
+  $('#mSeason').innerHTML=ss.map(s=>`<option>${esc(s)}</option>`).join('')+'<option value="__new">+ Nova sezona…</option>';
+  $('#mSeason').value=m?.season||meta.current||ss[0]||'__new';
+  $('#newSeasonF').hidden=$('#mSeason').value!=='__new';
+  const props=[...new Set([...active(),...(m?.proposer?[m.proposer]:[])])];
+  $('#mProp').innerHTML='<option value="">–</option>'+props.map(n=>`<option>${esc(n)}</option>`).join('');
+  $('#mProp').value=m?.proposer||'';
+  $('#mTitle').value=m?.title||'';$('#mYear').value=m?.year||'';$('#mTheme').value=m?.theme||'';$('#mUrl').value=m?.url||'';$('#mDate').value=m?.date||'';$('#mNewSeason').value='';
+  $('#delBtn').hidden=!m;$('#delBtn').textContent='Obriši film';$('#delBtn').dataset.arm='';
+  $('#showAll').checked=false;rateRows();
+  $('#dlg').classList.add('open');$('#mTitle').focus();
+}
+const closeDlg=()=>{$('#dlg').classList.remove('open');editing=null};
+
+$('#addBtn').onclick=()=>openDlg(null);
+$('#cancel').onclick=closeDlg;
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dlg').classList.contains('open'))closeDlg()});
+$('#showAll').onchange=()=>{if(editing)editing.ratings=collectRatings();else editing={ratings:collectRatings(),_new:true};rateRows()};
+$('#rates').addEventListener('change',liveAvg);
+$('#mSeason').onchange=()=>{$('#newSeasonF').hidden=$('#mSeason').value!=='__new'};
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b)openDlg(movies.find(m=>m.id===b.dataset.edit))});
+for(const id of ['#q','#fSeason','#sort'])$(id).addEventListener('input',renderList);
+$('#sSeason').addEventListener('input',renderStats);
+
+
+const repo=()=>LS.get('fkk_repo')||(location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]+'/'+(location.pathname.split('/')[1]||location.hostname):'');
+const tok=()=>LS.get('fkk_token');
+const api=(path,o={})=>fetch('https://api.github.com/repos/'+repo()+'/contents/'+path,{...o,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+tok(),...(o.headers||{})}});
+const b64d=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const b64e=t=>{const u=new TextEncoder().encode(t);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+function apply(d){meta={members:d.members||[],seasons:d.seasons||[],current:d.current};movies=d.movies||[];loaded=true;render()}
+const snapshot=()=>({members:meta.members,seasons:meta.seasons,current:meta.current,movies});
+async function load(){
+  if(tok()&&repo()){const r=await api('data.json?ref=main&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw r.status;const j=await r.json();sha=j.sha;return JSON.parse(b64d(j.content))}
+  const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw r.status;return r.json()}
+let busy=false;
+async function save(mut,msg){
+  if(!tok()||!repo()){location.hash='postavke';toast('Prvo upiši GitHub token');throw 'notoken'}
+  if(busy){toast('Pričekaj, spremam…');throw 'busy'}busy=true;
+  try{for(let a=0;a<2;a++){
+    const next=mut(JSON.parse(JSON.stringify(snapshot())));
+    const r=await api('data.json',{method:'PUT',body:JSON.stringify({message:msg,content:b64e(JSON.stringify(next,null,1)+'\n'),sha,branch:'main'})});
+    if(r.ok){sha=(await r.json()).content.sha;apply(next);return}
+    if((r.status===409||r.status===422)&&a===0){apply(await load());continue}
+    if(r.status===401||r.status===403||r.status===404)toast('GitHub je odbio spremanje. Provjeri token i repozitorij.');else toast('Spremanje nije uspjelo, pokušaj ponovno');
+    throw r.status}}finally{busy=false}}
+
+$('#mf').addEventListener('submit',async e=>{
+  e.preventDefault();
+  let season=$('#mSeason').value;
+  if(season==='__new'){season=$('#mNewSeason').value.trim();if(!season){$('#mNewSeason').focus();return}}
+  const isNew=!editing||editing._new;
+  const doc={id:isNew?'m'+Date.now().toString(36):editing.id,title:$('#mTitle').value.trim(),year:$('#mYear').value.trim(),season,proposer:$('#mProp').value,date:$('#mDate').value,theme:$('#mTheme').value.trim(),url:$('#mUrl').value.trim(),ratings:collectRatings(),order:isNew?null:editing.order};
+  try{await save(d=>{if(isNew){doc.order=Math.max(0,...d.movies.map(m=>m.order||0))+1;d.movies.push(doc);d.current=season}else{const k=d.movies.findIndex(m=>m.id===doc.id);if(k<0)d.movies.push(doc);else d.movies[k]=doc}
+    if(!d.seasons.includes(season))d.seasons.push(season);return d},(isNew?'Novi film: ':'Ocjene: ')+doc.title);closeDlg();toast(isNew?'Film dodan':'Spremljeno')}catch{}
+});
+$('#delBtn').onclick=async()=>{const b=$('#delBtn');
+  if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Sigurno obrisati?';return}
+  const id=editing.id,t=editing.title;
+  try{await save(d=>{d.movies=d.movies.filter(m=>m.id!==id);return d},'Obrisan film: '+t);closeDlg();toast('Film obrisan')}catch{}};
+
+$('#mems').addEventListener('change',async e=>{const i=e.target.dataset.i;if(i==null)return;const on=e.target.checked,n=meta.members[i].name;
+  try{await save(d=>{const m=d.members.find(x=>x.name===n);if(m)m.active=on;return d},'Član '+n+(on?' aktivan':' neaktivan'))}catch{e.target.checked=!on}});
+$('#memForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('#memName').value.trim();if(!n)return;
+  if(meta.members.some(m=>m.name.toLowerCase()===n.toLowerCase())){toast('Član već postoji');return}
+  try{await save(d=>{d.members.push({name:n,active:true});return d},'Novi član: '+n);$('#memName').value='';toast('Član dodan')}catch{}});
+
+function roState(){$('#ro').hidden=!!(tok()&&repo());$('#sRepo').value=repo();$('#sTok').value=tok()?'••••••••':''}
+$('#setForm').addEventListener('submit',async e=>{e.preventDefault();LS.set('fkk_repo',$('#sRepo').value.trim());const t=$('#sTok').value.trim();if(t&&!t.startsWith('•'))LS.set('fkk_token',t);roState();
+  try{apply(await load());toast('Povezano s GitHubom');location.hash='filmovi'}catch{toast('Ne mogu pročitati data.json. Provjeri token i repozitorij.')}});
+$('#sClear').onclick=()=>{try{localStorage.removeItem('fkk_token')}catch{};sha=null;roState();toast('Token uklonjen')};
+
+roState();
+load().then(apply).catch(()=>{$('#list').innerHTML='<p class="empty">Ne mogu učitati data.json.</p>'});
+}
+</script>
+</body>
+</html>
