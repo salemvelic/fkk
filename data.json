@@ -66,7 +66,7 @@
   "Sezona III. (13.10.2023 - 7.10.2024)",
   "Sezona IV. (11.10.2024 - 28.03.2025)",
   "Sezona V. (10.04.2025 - 15.09.2025)",
-  "Sezona VI. (05.10.2025)",
+  "Sezona VI. (05.10.2025 - 24.2.2026)",
   "Sezona VII. (17.03.2026)"
  ],
  "current": "Sezona VII. (17.03.2026)",
@@ -911,7 +911,7 @@
    "order": 50,
    "title": "Terribly Happy",
    "year": "2008",
-   "season": "Sezona VI. (05.10.2025)",
+   "season": "Sezona VI. (05.10.2025 - 24.2.2026)",
    "url": "https://www.imdb.com/title/tt1087890/",
    "ratings": {
     "Adriano": 1.5,
@@ -930,7 +930,7 @@
    "order": 51,
    "title": "Tinker Tailor Soldier Spy",
    "year": "2011",
-   "season": "Sezona VI. (05.10.2025)",
+   "season": "Sezona VI. (05.10.2025 - 24.2.2026)",
    "url": "https://www.imdb.com/title/tt1340800/",
    "ratings": {
     "Adriano": 5.5,
@@ -947,7 +947,7 @@
    "order": 52,
    "title": "Brazil",
    "year": "1985",
-   "season": "Sezona VI. (05.10.2025)",
+   "season": "Sezona VI. (05.10.2025 - 24.2.2026)",
    "url": "https://www.imdb.com/title/tt0088846/",
    "ratings": {
     "Adriano": 7.5,
@@ -965,7 +965,7 @@
    "order": 53,
    "title": "The Unbearable Lightness of Being",
    "year": "1988",
-   "season": "Sezona VI. (05.10.2025)",
+   "season": "Sezona VI. (05.10.2025 - 24.2.2026)",
    "url": "https://www.imdb.com/title/tt0096332/",
    "ratings": {
     "Dario": 6,
@@ -981,7 +981,7 @@
    "order": 54,
    "title": "Paprika",
    "year": "2006",
-   "season": "Sezona VI. (05.10.2025)",
+   "season": "Sezona VI. (05.10.2025 - 24.2.2026)",
    "url": "https://www.imdb.com/title/tt0851578/",
    "ratings": {
     "Adriano": 7.5,
@@ -1001,7 +1001,7 @@
    "order": 55,
    "title": "The Red Balloon",
    "year": "1956",
-   "season": "Sezona VI. (05.10.2025)",
+   "season": "Sezona VI. (05.10.2025 - 24.2.2026)",
    "url": "https://www.imdb.com/title/tt0048980/",
    "ratings": {
     "Adriano": 5,
@@ -1019,7 +1019,7 @@
    "order": 56,
    "title": "One Hour Photo",
    "year": "2002",
-   "season": "Sezona VI. (05.10.2025)",
+   "season": "Sezona VI. (05.10.2025 - 24.2.2026)",
    "url": "https://www.imdb.com/title/tt0265459/",
    "ratings": {
     "Adriano": 4.5,
@@ -1038,7 +1038,7 @@
    "id": "mmx2at6hj",
    "title": "Beyond the Infinite Two Minutes",
    "year": "2020",
-   "season": "Sezona VI. (05.10.2025)",
+   "season": "Sezona VI. (05.10.2025 - 24.2.2026)",
    "proposer": "Salem",
    "date": "",
    "theme": "Putovanje kroz vrijeme",
@@ -1057,7 +1057,7 @@
    "id": "mmx2awl1m",
    "title": "Chef",
    "year": "2014",
-   "season": "Sezona VI. (05.10.2025)",
+   "season": "Sezona VI. (05.10.2025 - 24.2.2026)",
    "proposer": "Anton",
    "date": "",
    "theme": "Hrana",
