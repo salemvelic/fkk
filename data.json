@@ -1040,7 +1040,16 @@
    "date": "",
    "theme": "Hrana",
    "url": "https://www.imdb.com/title/tt2883512/",
-   "ratings": {},
+   "ratings": {
+    "Adriano": 3,
+    "Antonia": 6,
+    "Dario": 7,
+    "Lucija": 7,
+    "Salem": 7,
+    "Armin": 2,
+    "Katarina": 2,
+    "Anton": 8
+   },
    "order": 58
   }
  ]
