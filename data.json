@@ -928,10 +928,12 @@
   },
   {
    "id": "m051",
-   "order": 51,
    "title": "Tinker Tailor Soldier Spy",
    "year": "2011",
    "season": "Sezona VI. (05.10.2025 - 24.2.2026)",
+   "proposer": "Katarina",
+   "date": "",
+   "theme": "Hladni rat i špijuni",
    "url": "https://www.imdb.com/title/tt1340800/",
    "ratings": {
     "Adriano": 5.5,
@@ -941,7 +943,7 @@
     "Armin": 5,
     "Katarina": 5
    },
-   "theme": "Hladni rat i špijuni"
+   "order": 51
   },
   {
    "id": "m052",
