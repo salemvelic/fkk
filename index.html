@@ -63,7 +63,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hl div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .hl span{font-size:14px;color:var(--mute)}.hl b{display:block;font:600 22px/1.2 Oswald,sans-serif;margin-top:4px}
 .mem{display:grid;gap:8px;max-width:560px}
-.mem label{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:52px}
+.mem label,.mem .row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:52px}
+.mem .row label{display:inline-flex;gap:8px;background:none;border:0;padding:0;min-height:44px;cursor:pointer}
 .mem input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--red)}
 .note{color:var(--mute);font-size:14px}
 #dlg{position:fixed;inset:0;background:rgb(0 0 0/.55);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto;z-index:9}
@@ -182,7 +183,8 @@ function renderList(){
   let ms=movies.filter(m=>(!fs||m.season===fs)&&(!q||(m.title+' '+(m.theme||'')+' '+(m.proposer||'')).toLowerCase().includes(q)));
   if(!movies.length){$('#list').innerHTML='<p class="empty">Još nema filmova. Dodaj prvi gumbom „Novi film”.</p>';return}
   if(!ms.length){$('#list').innerHTML='<p class="empty">Nijedan film ne odgovara pretrazi.</p>';return}
-  if(sort!=='new'){ms.sort((a,b)=>((avg(b)??-1)-(avg(a)??-1))*(sort==='best'?1:-1));$('#list').innerHTML=`<div class="tix">${ms.map(ticket).join('')}</div>`;return}
+  if(sort!=='new'){const latest=movies.reduce((x,m)=>(m.order||0)>(x?.order||0)?m:x,null),dir=sort==='best'?1:-1;
+    ms.sort((a,b)=>(b===latest)-(a===latest)||(avg(a)==null)-(avg(b)==null)||((avg(b)??0)-(avg(a)??0))*dir);$('#list').innerHTML=`<div class="tix">${ms.map(ticket).join('')}</div>`;return}
   const html=seasons().slice().reverse().map(s=>{const g=ms.filter(m=>m.season===s).sort((a,b)=>(b.order||0)-(a.order||0));if(!g.length)return'';
     const av=g.map(avg).filter(x=>x!=null);
     return `<div class="season"><h2>${esc(s)}</h2><span>${g.length} filmova · prosjek ${fmt(av.length?av.reduce((a,b)=>a+b,0)/av.length:null)}</span></div><div class="tix">${g.map(ticket).join('')}</div>`}).join('');
@@ -202,7 +204,7 @@ function renderStats(){
 
 function renderMembers(){
   $('#mems').innerHTML=meta.members.map((m,i)=>{const c=movies.filter(f=>typeof f.ratings?.[m.name]==='number').length;
-    return `<label><span><b>${esc(m.name)}</b> <span class="note">· ${c} filmova</span></span><span class="note edit-only">aktivan <input type="checkbox" data-i="${i}" ${m.active?'checked':''}></span></label>`}).join('')||'<p class="empty">Nema članova.</p>';
+    return `<div class="row"><span><b>${esc(m.name)}</b> <span class="note">· ${c} filmova</span></span><label class="note edit-only">aktivan <input type="checkbox" data-i="${i}" ${m.active?'checked':''}></label></div>`}).join('')||'<p class="empty">Nema članova.</p>';
 }
 
 function render(){seasonOpts($('#fSeason'),true);seasonOpts($('#sSeason'),true);renderFigs();renderList();renderStats();renderMembers()}
@@ -285,7 +287,7 @@ $('#delBtn').onclick=async()=>{const b=$('#delBtn');
   const id=editing.id,t=editing.title;
   try{await save(d=>{d.movies=d.movies.filter(m=>m.id!==id);return d},'Obrisan film: '+t);closeDlg();toast('Film obrisan')}catch{}};
 
-$('#mems').addEventListener('change',async e=>{const i=e.target.dataset.i;if(i==null)return;const on=e.target.checked,n=meta.members[i].name;
+$('#mems').addEventListener('change',async e=>{const i=e.target.dataset.i;if(i==null)return;if(!tok()||!repo()){e.target.checked=!e.target.checked;return}const on=e.target.checked,n=meta.members[i].name;
   try{await save(d=>{const m=d.members.find(x=>x.name===n);if(m)m.active=on;return d},'Član '+n+(on?' aktivan':' neaktivan'))}catch{e.target.checked=!on}});
 $('#memForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('#memName').value.trim();if(!n)return;
   if(meta.members.some(m=>m.name.toLowerCase()===n.toLowerCase())){toast('Član već postoji');return}
