@@ -1108,6 +1108,27 @@
     "Katarina": 5
    },
    "order": 60
+  },
+  {
+   "id": "mmx2bfod4",
+   "title": "Serpico",
+   "year": "1973",
+   "season": "Sezona VII. (17.03.2026)",
+   "proposer": "Dario",
+   "date": "",
+   "theme": "True story",
+   "url": "https://www.imdb.com/title/tt0070666/",
+   "ratings": {
+    "Adriano": 9,
+    "Antonia": 7,
+    "Dario": 8,
+    "Lucija": 9,
+    "Salem": 9,
+    "Armin": 6.5,
+    "Katarina": 8,
+    "Anton": 7
+   },
+   "order": 61
   }
  ]
 }
