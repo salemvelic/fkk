@@ -963,10 +963,12 @@
   },
   {
    "id": "m053",
-   "order": 53,
    "title": "The Unbearable Lightness of Being",
    "year": "1988",
    "season": "Sezona VI. (05.10.2025 - 24.2.2026)",
+   "proposer": "Lucija",
+   "date": "",
+   "theme": "Film iz godine u kojem ste rođeni",
    "url": "https://www.imdb.com/title/tt0096332/",
    "ratings": {
     "Dario": 6,
@@ -975,7 +977,7 @@
     "Armin": 3.5,
     "Katarina": 5
    },
-   "theme": "Film iz godine u kojem ste rođeni"
+   "order": 53
   },
   {
    "id": "m054",
