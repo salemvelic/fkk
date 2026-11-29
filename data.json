@@ -67,7 +67,8 @@
   "Sezona IV. (11.10.2024 - 28.03.2025)",
   "Sezona V. (10.04.2025 - 15.09.2025)",
   "Sezona VI. (05.10.2025 - 24.2.2026)",
-  "Sezona VII. (17.03.2026)"
+  "Sezona VII. (17.03.2026)",
+  "Sezona VI. (05.10.2025)"
  ],
  "current": "Sezona VII. (17.03.2026)",
  "movies": [
@@ -998,10 +999,12 @@
   },
   {
    "id": "m055",
-   "order": 55,
    "title": "The Red Balloon",
    "year": "1956",
-   "season": "Sezona VI. (05.10.2025 - 24.2.2026)",
+   "season": "Sezona VI. (05.10.2025)",
+   "proposer": "Antonia",
+   "date": "",
+   "theme": "U naslovu mora imati riječ Red",
    "url": "https://www.imdb.com/title/tt0048980/",
    "ratings": {
     "Adriano": 5,
@@ -1012,7 +1015,7 @@
     "Armin": 8,
     "Katarina": 7.5
    },
-   "theme": "U naslovu mora imati riječ Red"
+   "order": 55
   },
   {
    "id": "m056",
