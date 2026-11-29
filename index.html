@@ -149,7 +149,7 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>n==null||isNaN(n)?'–':(Math.round(n*100)/100).toLocaleString('hr-HR',{maximumFractionDigits:2});
 const STEPS=[];for(let v=1;v<=10;v+=.5)STEPS.push(v);
-let movies=[],meta={members:[],seasons:[]},editing=null,loaded=false,sha=null;
+let orig=null,movies=[],meta={members:[],seasons:[]},editing=null,loaded=false,sha=null;
 const LS={get:k=>{try{return localStorage.getItem(k)||''}catch{return''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 
 const avg=m=>{const v=Object.values(m.ratings||{}).filter(x=>typeof x==='number');return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
@@ -224,7 +224,7 @@ function collectRatings(){const r={...(editing?.ratings||{})};for(const s of doc
 function liveAvg(){const a=avg({ratings:collectRatings()});$('#liveAvg').textContent=a==null?'':`· prosjek ${fmt(a)}`}
 
 function openDlg(m){
-  editing=m?{...m,ratings:{...(m.ratings||{})}}:null;
+  editing=m?{...m,ratings:{...(m.ratings||{})}}:null;orig=m?JSON.parse(JSON.stringify(m)):null;
   $('#dlgT').textContent=m?m.title:'Novi film';
   const ss=seasons().slice().reverse();
   $('#mSeason').innerHTML=ss.map(s=>`<option>${esc(s)}</option>`).join('')+'<option value="__new">+ Nova sezona…</option>';
@@ -280,7 +280,7 @@ $('#mf').addEventListener('submit',async e=>{
   if(season==='__new'){season=$('#mNewSeason').value.trim();if(!season){$('#mNewSeason').focus();return}}
   const isNew=!editing||editing._new;
   const doc={id:isNew?'m'+Date.now().toString(36):editing.id,title:$('#mTitle').value.trim(),year:$('#mYear').value.trim(),season,proposer:$('#mProp').value,date:$('#mDate').value,theme:$('#mTheme').value.trim(),url:$('#mUrl').value.trim(),ratings:collectRatings(),order:isNew?null:editing.order};
-  try{await save(d=>{if(isNew){doc.order=Math.max(0,...d.movies.map(m=>m.order||0))+1;d.movies.push(doc);d.current=season}else{const k=d.movies.findIndex(m=>m.id===doc.id);if(k<0)d.movies.push(doc);else d.movies[k]=doc}
+  try{await save(d=>{if(isNew){doc.order=Math.max(0,...d.movies.map(m=>m.order||0))+1;d.movies.push(doc);d.current=season}else{const k=d.movies.findIndex(m=>m.id===doc.id);if(k<0)d.movies.push(doc);else{const cur=d.movies[k],o=orig||{},or=o.ratings||{},cr={...(cur.ratings||{})};for(const f of ['title','year','season','proposer','date','theme','url'])if((doc[f]||'')!==(o[f]||''))cur[f]=doc[f];for(const n of new Set([...Object.keys(or),...Object.keys(doc.ratings)]))if(or[n]!==doc.ratings[n]){if(doc.ratings[n]==null)delete cr[n];else cr[n]=doc.ratings[n]}cur.ratings=cr;season=cur.season}}
     if(!d.seasons.includes(season))d.seasons.push(season);return d},(isNew?'Novi film: ':'Ocjene: ')+doc.title);closeDlg();toast(isNew?'Film dodan':'Spremljeno')}catch{}
 });
 $('#delBtn').onclick=async()=>{const b=$('#delBtn');
