@@ -1041,7 +1041,14 @@
    "date": "",
    "theme": "Putovanje kroz vrijeme",
    "url": "https://www.imdb.com/title/tt14500584/",
-   "ratings": {},
+   "ratings": {
+    "Dario": 3,
+    "Jurica": 4,
+    "Lucija": 2,
+    "Salem": 8,
+    "Armin": 3,
+    "Katarina": 3.5
+   },
    "order": 57
   },
   {
