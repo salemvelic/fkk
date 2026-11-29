@@ -185,7 +185,7 @@ function renderList(){
   if(!movies.length){$('#list').innerHTML='<p class="empty">Još nema filmova. Dodaj prvi gumbom „Novi film”.</p>';return}
   if(!ms.length){$('#list').innerHTML='<p class="empty">Nijedan film ne odgovara pretrazi.</p>';return}
   if(sort!=='new'){const latest=movies.reduce((x,m)=>(m.order||0)>(x?.order||0)?m:x,null),dir=sort==='best'?1:-1;
-    ms.sort((a,b)=>(b===latest)-(a===latest)||(avg(a)==null)-(avg(b)==null)||((avg(b)??0)-(avg(a)??0))*dir);$('#list').innerHTML=`<div class="tix">${ms.map(ticket).join('')}</div>`;return}
+    ms.sort((a,b)=>(avg(a)==null)-(avg(b)==null)||(b===latest)-(a===latest)||((avg(b)??0)-(avg(a)??0))*dir);$('#list').innerHTML=`<div class="tix">${ms.map(ticket).join('')}</div>`;return}
   const html=seasons().slice().reverse().map(s=>{const g=ms.filter(m=>m.season===s).sort((a,b)=>(b.order||0)-(a.order||0));if(!g.length)return'';
     const av=g.map(avg).filter(x=>x!=null);
     return `<div class="season"><h2>${esc(s)}</h2><span>${g.length} filmova · prosjek ${fmt(av.length?av.reduce((a,b)=>a+b,0)/av.length:null)}</span></div><div class="tix">${g.map(ticket).join('')}</div>`}).join('');
