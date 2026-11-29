@@ -1099,7 +1099,14 @@
    "date": "",
    "theme": "Filmovi Charlie Chaplina",
    "url": "https://www.imdb.com/title/tt0014358/",
-   "ratings": {},
+   "ratings": {
+    "Dario": 5,
+    "Jurica": 6,
+    "Lucija": 6,
+    "Salem": 6,
+    "Armin": 4,
+    "Katarina": 5
+   },
    "order": 60
   }
  ]
