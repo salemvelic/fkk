@@ -69,7 +69,7 @@
   "Sezona VI. (05.10.2025)",
   "Sezona VII. (17.03.2026)"
  ],
- "current": "Sezona VI. (05.10.2025)",
+ "current": "Sezona VII. (17.03.2026)",
  "movies": [
   {
    "id": "m001",
@@ -1082,6 +1082,18 @@
     "Katarina": 7
    },
    "order": 59
+  },
+  {
+   "id": "mmx2b9gzr",
+   "title": "The Pilgrim",
+   "year": "1923",
+   "season": "Sezona VII. (17.03.2026)",
+   "proposer": "Jurica",
+   "date": "",
+   "theme": "Filmovi Charlie Chaplina",
+   "url": "https://www.imdb.com/title/tt0014358/",
+   "ratings": {},
+   "order": 60
   }
  ]
 }
