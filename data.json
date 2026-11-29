@@ -2,51 +2,63 @@
  "members": [
   {
    "name": "Adriano",
-   "active": true
+   "active": true,
+   "gender": "m"
   },
   {
    "name": "Antonia",
-   "active": true
+   "active": true,
+   "gender": "f"
   },
   {
    "name": "Dario",
-   "active": true
+   "active": true,
+   "gender": "m"
   },
   {
    "name": "Ina",
-   "active": true
+   "active": true,
+   "gender": "f"
   },
   {
    "name": "Jurica",
-   "active": true
+   "active": true,
+   "gender": "m"
   },
   {
    "name": "Lucija",
-   "active": true
+   "active": true,
+   "gender": "f"
   },
   {
    "name": "Salem",
-   "active": true
+   "active": true,
+   "gender": "m"
   },
   {
    "name": "Armin",
-   "active": true
+   "active": true,
+   "gender": "m"
   },
   {
    "name": "Katarina",
-   "active": true
+   "active": true,
+   "gender": "f"
   },
   {
    "name": "Anton",
-   "active": true
+   "active": true,
+   "gender": "m"
   },
   {
    "name": "Nives",
-   "active": false
+   "active": false,
+   "gender": "f"
   },
   {
    "name": "Mateo",
-   "active": false
+   "active": false,
+   "gender": "m"
   }
  ],
  "seasons": [

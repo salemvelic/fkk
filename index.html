@@ -108,7 +108,7 @@ body.ro .edit-only{display:none!important}
   </section>
   <section id="v-clanovi" hidden>
     <p class="note">Aktivni članovi se nude za ocjenjivanje i kao predlagači. Bivši članovi ostaju u statistici.</p>
-    <form class="bar edit-only" id="memForm"><input id="memName" placeholder="Ime novog člana" aria-label="Ime novog člana"><button class="pri">Dodaj člana</button></form>
+    <form class="bar edit-only" id="memForm"><input id="memName" placeholder="Ime novog člana" aria-label="Ime novog člana"><select id="memG" aria-label="Spol"><option value="m">M</option><option value="f">Ž</option></select><button class="pri">Dodaj člana</button></form>
     <div class="mem" id="mems"></div>
   </section>
   <section id="v-postavke" hidden>
@@ -156,6 +156,7 @@ const avg=m=>{const v=Object.values(m.ratings||{}).filter(x=>typeof x==='number'
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
 const seasons=()=>{const s=[...meta.seasons];for(const m of movies)if(m.season&&!s.includes(m.season))s.push(m.season);return s};
 const allNames=()=>{const s=meta.members.map(m=>m.name);for(const m of movies)for(const n of Object.keys(m.ratings||{}))if(!s.includes(n))s.push(n);return s};
+const propLabel=n=>({m:'Predložio',f:'Predložila'})[meta.members.find(x=>x.name===n)?.gender]||'Predložio/la';
 const active=()=>meta.members.filter(m=>m.active).map(m=>m.name);
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 
@@ -173,7 +174,7 @@ function ticket(m){
   const url=safeUrl(m.url);
   return `<article class="tk"><div class="stub ${a==null?'none':''}"><b>${a==null?'—':fmt(a)}</b><small>${r.length} ocjena</small></div>
   <div class="body"><div class="top"><h3>${esc(m.title)} ${m.year?`<small>(${esc(m.year)})</small>`:''}</h3><button class="ghost edit-only" data-edit="${esc(m.id)}">Ocijeni / uredi</button></div>
-  <div class="meta">${m.theme?`<span>Tema: ${esc(m.theme)}</span>`:''}${m.proposer?`<span>Predložio/la: ${esc(m.proposer)}</span>`:''}${m.date?`<span>${esc(new Date(m.date).toLocaleDateString('hr-HR'))}</span>`:''}${url?`<a href="${esc(url)}" target="_blank" rel="noopener">IMDb</a>`:''}</div>
+  <div class="meta">${m.theme?`<span>Tema: ${esc(m.theme)}</span>`:''}${m.proposer?`<span>${propLabel(m.proposer)}: ${esc(m.proposer)}</span>`:''}${m.date?`<span>${esc(new Date(m.date).toLocaleDateString('hr-HR'))}</span>`:''}${url?`<a href="${esc(url)}" target="_blank" rel="noopener">IMDb</a>`:''}</div>
   ${chips?`<div class="chips">${chips}</div>`:'<span class="note">Još nema ocjena.</span>'}</div></article>`;
 }
 
@@ -291,7 +292,7 @@ $('#mems').addEventListener('change',async e=>{const i=e.target.dataset.i;if(i==
   try{await save(d=>{const m=d.members.find(x=>x.name===n);if(m)m.active=on;return d},'Član '+n+(on?' aktivan':' neaktivan'))}catch{e.target.checked=!on}});
 $('#memForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('#memName').value.trim();if(!n)return;
   if(meta.members.some(m=>m.name.toLowerCase()===n.toLowerCase())){toast('Član već postoji');return}
-  try{await save(d=>{d.members.push({name:n,active:true});return d},'Novi član: '+n);$('#memName').value='';toast('Član dodan')}catch{}});
+  try{await save(d=>{d.members.push({name:n,active:true,gender:$('#memG').value});return d},'Novi član: '+n);$('#memName').value='';toast('Član dodan')}catch{}});
 
 function roState(){document.body.classList.toggle('ro',!(tok()&&repo()));$('#sRepo').value=repo();$('#sTok').value=tok()?'••••••••':''}
 $('#setForm').addEventListener('submit',async e=>{e.preventDefault();LS.set('fkk_repo',$('#sRepo').value.trim());const t=$('#sTok').value.trim();if(t&&!t.startsWith('•'))LS.set('fkk_token',t);roState();
