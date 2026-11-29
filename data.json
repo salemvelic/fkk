@@ -67,7 +67,8 @@
   "Sezona IV. (11.10.2024 - 28.03.2025)",
   "Sezona V. (10.04.2025 - 15.09.2025)",
   "Sezona VI. (05.10.2025)",
-  "Sezona VII. (17.03.2026)"
+  "Sezona VII. (17.03.2026)",
+  "Sezona VII."
  ],
  "current": "Sezona VI. (05.10.2025)",
  "movies": [
@@ -1069,12 +1070,18 @@
    "id": "mmx2b04uv",
    "title": "Mary and Max",
    "year": "2009",
-   "season": "Sezona VII. (17.03.2026)",
+   "season": "Sezona VII.",
    "proposer": "Lucija",
    "date": "",
    "theme": "Australski filmovi",
    "url": "https://www.imdb.com/title/tt0978762/",
-   "ratings": {},
+   "ratings": {
+    "Dario": 6,
+    "Jurica": 6,
+    "Lucija": 8.5,
+    "Armin": 4,
+    "Katarina": 7
+   },
    "order": 59
   }
  ]
