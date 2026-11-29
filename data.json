@@ -1029,10 +1029,12 @@
   },
   {
    "id": "m056",
-   "order": 56,
    "title": "One Hour Photo",
    "year": "2002",
    "season": "Sezona VI. (05.10.2025 - 24.2.2026)",
+   "proposer": "Armin",
+   "date": "",
+   "theme": "U naslovu mora imati broj",
    "url": "https://www.imdb.com/title/tt0265459/",
    "ratings": {
     "Adriano": 4.5,
@@ -1045,7 +1047,7 @@
     "Katarina": 7,
     "Anton": 6.5
    },
-   "theme": "U naslovu mora imati broj"
+   "order": 56
   },
   {
    "id": "mmx2at6hj",
