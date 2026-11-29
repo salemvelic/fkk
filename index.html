@@ -75,6 +75,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rate{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 12px}
 .rate select{min-width:84px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+body.ro .edit-only{display:none!important}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
@@ -87,12 +88,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <p>Filmski klub: svi filmovi, ocjene i statistika na jednom mjestu.</p>
   <div class="figs" id="figs"></div>
 </div></header>
-<nav id="nav"><a href="#filmovi">Filmovi</a><a href="#statistika">Statistika</a><a href="#clanovi">Članovi</a><a href="#postavke">Postavke</a></nav>
+<nav id="nav"><a href="#filmovi">Filmovi</a><a href="#statistika">Statistika</a><a href="#clanovi">Članovi</a></nav>
 <main class="band" style="padding-top:20px"><div class="wrap">
-  <p class="empty" id="ro" hidden style="margin-bottom:16px;padding:14px">Samo pregled. Za dodavanje filmova i ocjena upiši GitHub token u <a href="#postavke" style="color:var(--red)">Postavke</a>.</p>
   <section id="v-filmovi">
     <div class="bar">
-      <button class="pri" id="addBtn">+ Novi film</button>
+      <button class="pri edit-only" id="addBtn">+ Novi film</button>
       <input type="search" id="q" placeholder="Traži film ili temu" aria-label="Traži">
       <select id="fSeason" aria-label="Sezona"></select>
       <select id="sort" aria-label="Poredak"><option value="new">Najnoviji prvo</option><option value="best">Najbolje ocijenjeni</option><option value="worst">Najlošije ocijenjeni</option></select>
@@ -107,7 +107,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   </section>
   <section id="v-clanovi" hidden>
     <p class="note">Aktivni članovi se nude za ocjenjivanje i kao predlagači. Bivši članovi ostaju u statistici.</p>
-    <form class="bar" id="memForm"><input id="memName" placeholder="Ime novog člana" aria-label="Ime novog člana"><button class="pri">Dodaj člana</button></form>
+    <form class="bar edit-only" id="memForm"><input id="memName" placeholder="Ime novog člana" aria-label="Ime novog člana"><button class="pri">Dodaj člana</button></form>
     <div class="mem" id="mems"></div>
   </section>
   <section id="v-postavke" hidden>
@@ -171,7 +171,7 @@ function ticket(m){
   const chips=r.map(([n,v])=>`<span class="chip ${v>=8?'hi':v<=3?'lo':''}">${esc(n)} <b>${fmt(v)}</b></span>`).join('');
   const url=safeUrl(m.url);
   return `<article class="tk"><div class="stub ${a==null?'none':''}"><b>${a==null?'—':fmt(a)}</b><small>${r.length} ocjena</small></div>
-  <div class="body"><div class="top"><h3>${esc(m.title)} ${m.year?`<small>(${esc(m.year)})</small>`:''}</h3><button class="ghost" data-edit="${esc(m.id)}">Ocijeni / uredi</button></div>
+  <div class="body"><div class="top"><h3>${esc(m.title)} ${m.year?`<small>(${esc(m.year)})</small>`:''}</h3><button class="ghost edit-only" data-edit="${esc(m.id)}">Ocijeni / uredi</button></div>
   <div class="meta">${m.theme?`<span>Tema: ${esc(m.theme)}</span>`:''}${m.proposer?`<span>Predložio/la: ${esc(m.proposer)}</span>`:''}${m.date?`<span>${esc(new Date(m.date).toLocaleDateString('hr-HR'))}</span>`:''}${url?`<a href="${esc(url)}" target="_blank" rel="noopener">IMDb</a>`:''}</div>
   ${chips?`<div class="chips">${chips}</div>`:'<span class="note">Još nema ocjena.</span>'}</div></article>`;
 }
@@ -202,7 +202,7 @@ function renderStats(){
 
 function renderMembers(){
   $('#mems').innerHTML=meta.members.map((m,i)=>{const c=movies.filter(f=>typeof f.ratings?.[m.name]==='number').length;
-    return `<label><span><b>${esc(m.name)}</b> <span class="note">· ${c} filmova</span></span><span class="note">aktivan <input type="checkbox" data-i="${i}" ${m.active?'checked':''}></span></label>`}).join('')||'<p class="empty">Nema članova.</p>';
+    return `<label><span><b>${esc(m.name)}</b> <span class="note">· ${c} filmova</span></span><span class="note edit-only">aktivan <input type="checkbox" data-i="${i}" ${m.active?'checked':''}></span></label>`}).join('')||'<p class="empty">Nema članova.</p>';
 }
 
 function render(){seasonOpts($('#fSeason'),true);seasonOpts($('#sSeason'),true);renderFigs();renderList();renderStats();renderMembers()}
@@ -291,7 +291,7 @@ $('#memForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('
   if(meta.members.some(m=>m.name.toLowerCase()===n.toLowerCase())){toast('Član već postoji');return}
   try{await save(d=>{d.members.push({name:n,active:true});return d},'Novi član: '+n);$('#memName').value='';toast('Član dodan')}catch{}});
 
-function roState(){$('#ro').hidden=!!(tok()&&repo());$('#sRepo').value=repo();$('#sTok').value=tok()?'••••••••':''}
+function roState(){document.body.classList.toggle('ro',!(tok()&&repo()));$('#sRepo').value=repo();$('#sTok').value=tok()?'••••••••':''}
 $('#setForm').addEventListener('submit',async e=>{e.preventDefault();LS.set('fkk_repo',$('#sRepo').value.trim());const t=$('#sTok').value.trim();if(t&&!t.startsWith('•'))LS.set('fkk_token',t);roState();
   try{apply(await load());toast('Povezano s GitHubom');location.hash='filmovi'}catch{toast('Ne mogu pročitati data.json. Provjeri token i repozitorij.')}});
 $('#sClear').onclick=()=>{try{localStorage.removeItem('fkk_token')}catch{};sha=null;roState();toast('Token uklonjen')};
