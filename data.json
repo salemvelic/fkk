@@ -888,10 +888,12 @@
   },
   {
    "id": "m049",
-   "order": 49,
    "title": "Ironiya sudby, ili S legkim parom!",
    "year": "1976",
    "season": "Sezona V. (10.04.2025 - 15.09.2025)",
+   "proposer": "Salem",
+   "date": "",
+   "theme": "Ruski, a da nije ratni",
    "url": "https://www.imdb.com/title/tt0073179/",
    "ratings": {
     "Adriano": 6,
@@ -902,7 +904,7 @@
     "Armin": 5.5,
     "Katarina": 6.5
    },
-   "theme": "Ruski, a da nije ratni"
+   "order": 49
   },
   {
    "id": "m050",
