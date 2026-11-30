@@ -1156,7 +1156,17 @@
    "date": "",
    "theme": "Halloween",
    "url": "https://www.imdb.com/title/tt0107120/",
-   "ratings": {},
+   "ratings": {
+    "Adriano": 3,
+    "Antonia": 6,
+    "Dario": 5,
+    "Jurica": 5.5,
+    "Lucija": 5,
+    "Salem": 5,
+    "Armin": 5,
+    "Katarina": 6.5,
+    "Anton": 6
+   },
    "order": 62
   }
  ]
