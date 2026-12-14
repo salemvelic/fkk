@@ -1178,7 +1178,15 @@
    "date": "",
    "theme": "Životinja glavni lik",
    "url": "https://www.imdb.com/title/tt10483152/",
-   "ratings": {},
+   "ratings": {
+    "Adriano": 5.5,
+    "Antonia": 4.5,
+    "Dario": 6,
+    "Jurica": 4.5,
+    "Lucija": 5,
+    "Salem": 7,
+    "Anton": 6.5
+   },
    "order": 63
   }
  ]
