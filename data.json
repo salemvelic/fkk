@@ -1195,10 +1195,18 @@
    "year": "1998",
    "season": "Sezona VII. (17.03.2026)",
    "proposer": "Antonia",
-   "date": "",
+   "date": "2026-12-28",
    "theme": "Filmovi koji nisu na engleskom jeziku",
    "url": "https://www.imdb.com/title/tt0119038/",
-   "ratings": {},
+   "ratings": {
+    "Adriano": 6.5,
+    "Antonia": 8.5,
+    "Dario": 6,
+    "Lucija": 5,
+    "Salem": 9,
+    "Armin": 6,
+    "Katarina": 6
+   },
    "order": 64
   }
  ]
